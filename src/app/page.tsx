@@ -265,6 +265,7 @@ export default function Dashboard() {
           </span>
         </div>
         <div className="flex items-center gap-4 text-xs text-dim font-mono">
+          <a href="/weekly" className="text-indep hover:underline whitespace-nowrap">주간 밈</a>
           <span>업데이트 {lastUpdated}</span>
           <button
             onClick={fetchMemes}
