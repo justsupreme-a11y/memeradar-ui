@@ -178,7 +178,8 @@ export default function Dashboard() {
     }
 
     const { data } = await query;
-    setMemes(data || []);
+    // 인코딩이 깨진 제목(U+FFFD)은 노출하지 않음
+    setMemes((data || []).filter(m => !m.title.includes("\uFFFD")));
     setLastUpdated(new Date().toLocaleTimeString("ko-KR"));
     setLoading(false);
   }, [tab, period, category, sort]);
