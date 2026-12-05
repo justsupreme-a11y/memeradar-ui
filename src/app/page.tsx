@@ -266,10 +266,10 @@ export default function Dashboard() {
         </div>
         <div className="flex items-center gap-4 text-xs text-dim font-mono">
           <a href="/weekly" className="text-indep hover:underline whitespace-nowrap">주간 밈</a>
-          <span>업데이트 {lastUpdated}</span>
+          <span className="hidden sm:inline">업데이트 {lastUpdated}</span>
           <button
             onClick={fetchMemes}
-            className="px-3 py-1 border border-border rounded text-soft hover:border-muted hover:text-primary transition-colors"
+            className="px-3 py-1 border border-border rounded whitespace-nowrap text-soft hover:border-muted hover:text-primary transition-colors"
           >
             새로고침
           </button>
