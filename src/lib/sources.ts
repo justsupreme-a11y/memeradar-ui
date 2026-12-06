@@ -31,8 +31,10 @@ const MUSIC_TITLE = /official|m\/v|\bmv\b|music video|lyric|뮤직비디오|가�
 // 일반 유튜브 인기 차트(youtube_trending_hype)는 유머·엔터·일상(22/23/24)만 남김. 과거 수집분은 category_id가 없어 trend_category로 판단.
 const MEME_YT_CATEGORY = ["22", "23", "24"];
 const MEME_YT_TREND = ["entertainment", "comedy", "people"];
-export function isMusicItem(m: { source: string; title: string; extra?: { category_id?: string; trend_category?: string } | null }): boolean {
+export function isMusicItem(m: { source: string; title: string; extra?: { category_id?: string; trend_category?: string; channel?: string; description?: string } | null }): boolean {
   if (!m.source.startsWith("youtube")) return false;
+  // 음원 배급사 자동 생성 채널("- Topic") / 설명이 "Provided to YouTube by"로 시작하는 영상
+  if ((m.extra?.channel || "").endsWith("- Topic") || (m.extra?.description || "").trimStart().startsWith("Provided to YouTube by")) return true;
   if (m.extra?.category_id === "10" || MUSIC_TITLE.test(m.title)) return true;
   if (m.source === "youtube_trending_hype") {
     const cid = m.extra?.category_id;
