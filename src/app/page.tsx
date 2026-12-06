@@ -77,7 +77,7 @@ const SORTS: { key: Sort; label: string }[] = [
 // naver(검색 API) 소스는 2026-09 제거 — sort=date 키워드 검색이라 관련성 필터가
 // 없고 카페/블로그 검색 특성상 썸네일도 없어 실제 밈이 아닌 정보성 글까지 섞여 품질 미달.
 // 라벨은 제거하되 크롤러 비활성화 이전 수집분은 7일 기간 필터가 지나면 자연 소멸.
-const SOURCES = Object.values(SOURCE_LABEL);
+const SOURCES = Object.entries(SOURCE_LABEL).filter(([k]) => !HIDDEN_SOURCES.includes(k)).map(([, v]) => v);
 
 // 개별 게시물이 아니라 "검색어 + 수치" 시그널인 소스 — 메인 피드(그리드/리스트)에서
 // 제외하고 별도 트렌드 티커로 노출 (링크를 눌러도 콘텐츠가 없어 다른 소스와 성격이 다름)
