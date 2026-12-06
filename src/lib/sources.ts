@@ -10,3 +10,19 @@ export const FASHION_LABEL: Record<string, string> = {
 };
 
 export const FASHION_SOURCES = Object.keys(FASHION_LABEL);
+
+// 패션 채널 — 소스는 youtube_channel_hype(extra.channel_name에 채널명 저장)라
+// 소스가 아니라 채널명으로 분리한다. 크롤러 MEME_CHANNELS의 name 값과 일치해야 함.
+export const FASHION_CHANNELS = ["호호시", "봄태규"];
+
+type WithExtra = { source: string; extra?: { channel_name?: string } | null };
+
+export function isFashionItem(m: WithExtra): boolean {
+  return FASHION_SOURCES.includes(m.source) || FASHION_CHANNELS.includes(m.extra?.channel_name || "");
+}
+
+export function fashionLabel(m: WithExtra): string {
+  const ch = m.extra?.channel_name;
+  if (ch && FASHION_CHANNELS.includes(ch)) return `YouTube · ${ch}`;
+  return FASHION_LABEL[m.source] || m.source;
+}

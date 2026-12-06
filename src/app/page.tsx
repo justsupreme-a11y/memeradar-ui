@@ -8,7 +8,7 @@ import FlowChart from "./components/FlowChart";
 import TextListRow from "./components/TextListRow";
 import TrendTicker from "./components/TrendTicker";
 import DailyPicks from "./components/DailyPicks";
-import { FASHION_SOURCES } from "@/lib/sources";
+import { FASHION_SOURCES, isFashionItem } from "@/lib/sources";
 
 type Meme = {
   id: number;
@@ -178,7 +178,8 @@ export default function Dashboard() {
 
     const { data } = await query;
     // 인코딩이 깨진 제목(U+FFFD)은 노출하지 않음
-    setMemes((data || []).filter(m => !m.title.includes("\uFFFD")));
+    // 패션 채널(유튜브)은 /fashion으로 분리 — 채널명 기준이라 클라이언트에서 제외
+    setMemes((data || []).filter(m => !m.title.includes("\uFFFD") && !isFashionItem(m)));
     setLastUpdated(new Date().toLocaleTimeString("ko-KR"));
     setLoading(false);
   }, [tab, period, category, sort]);
@@ -266,7 +267,7 @@ export default function Dashboard() {
         </div>
         <div className="flex items-center gap-4 text-xs text-dim font-mono">
           <a href="/weekly" className="text-indep hover:underline whitespace-nowrap">주간 밈</a>
-          <a href="/fashion" className="hover:text-primary whitespace-nowrap">패션</a>
+          <a href="/fashion" className="hover:text-primary whitespace-nowrap">패션레이더</a>
           <span className="hidden sm:inline">업데이트 {lastUpdated}</span>
           <button
             onClick={fetchMemes}
