@@ -13,16 +13,44 @@ export const FASHION_SOURCES = Object.keys(FASHION_LABEL);
 
 // 패션 채널 — 소스는 youtube_channel_hype(extra.channel_name에 채널명 저장)라
 // 소스가 아니라 채널명으로 분리한다. 크롤러 MEME_CHANNELS의 name 값과 일치해야 함.
-export const FASHION_CHANNELS = ["호호시", "봄태규"];
+export const FASHION_CHANNELS = ["호호시", "봄태규", "옆집언니최실장"];
 
-type WithExtra = { source: string; extra?: { channel_name?: string } | null };
+type WithExtra = { source: string; category?: string | null; extra?: { channel_name?: string } | null };
 
+// 패션레이더 대상: 패션 매거진 소스 / 패션 유튜브 채널 / category가 fashion으로 분류된 모든 항목
 export function isFashionItem(m: WithExtra): boolean {
-  return FASHION_SOURCES.includes(m.source) || FASHION_CHANNELS.includes(m.extra?.channel_name || "");
+  return (
+    FASHION_SOURCES.includes(m.source) ||
+    FASHION_CHANNELS.includes(m.extra?.channel_name || "") ||
+    m.category === "fashion"
+  );
 }
+
+// 소스 표시명 — 홈과 패션레이더가 공유
+export const SOURCE_LABEL: Record<string, string> = {
+  gogumafarm:            "고구마팜",
+  google_trends:         "구글트렌드",
+  instiz:                "인스티즈",
+  kym:                   "KYM",
+  pannate:               "네이트판",
+  theqoo:                "더쿠",
+  youtube_channel_hype:  "YouTube 채널",
+  youtube_meme_ch:       "YouTube 밈채널",
+  youtube_trending_hype: "YouTube 트렌딩",
+  humoruniv:             "웃긴대학",
+  naver_datalab:         "네이버 데이터랩",
+  naver_realtime:        "네이버 실검",
+  giphy:                 "Giphy",
+};
 
 export function fashionLabel(m: WithExtra): string {
   const ch = m.extra?.channel_name;
   if (ch && FASHION_CHANNELS.includes(ch)) return `YouTube · ${ch}`;
-  return FASHION_LABEL[m.source] || m.source;
+  return FASHION_LABEL[m.source] || SOURCE_LABEL[m.source] || m.source;
+}
+
+// 필터 키: 패션 채널은 채널명, 그 외는 source
+export function fashionKey(m: WithExtra): string {
+  const ch = m.extra?.channel_name;
+  return ch && FASHION_CHANNELS.includes(ch) ? `ch:${ch}` : m.source;
 }

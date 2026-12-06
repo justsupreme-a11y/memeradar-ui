@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { FASHION_CHANNELS, FASHION_LABEL, FASHION_SOURCES, fashionLabel } from "@/lib/sources";
+import { FASHION_CHANNELS, FASHION_SOURCES, fashionKey, fashionLabel } from "@/lib/sources";
 
 type Item = {
   id: number;
@@ -11,6 +11,7 @@ type Item = {
   url: string;
   source: string;
   image_url: string | null;
+  category: string | null;
   collected_at: string;
   extra: { channel_name?: string } | null;
 };
@@ -80,17 +81,18 @@ export default function FashionPage() {
     const base = () =>
       supabase
         .from("memes")
-        .select("id,title,url,source,image_url,collected_at,extra")
+        .select("id,title,url,source,image_url,category,collected_at,extra")
         .gte("collected_at", since)
         .order("collected_at", { ascending: false })
         .limit(200);
 
-    // 매거진은 source로, 유튜브 패션 채널은 extra.channel_name으로 각각 조회 후 병합
-    const [mags, chans] = await Promise.all([
+    // 매거진은 source, 유튜브 패션 채널은 extra.channel_name, 그 외는 category=fashion으로 각각 조회 후 병합
+    const [mags, chans, cats] = await Promise.all([
       base().in("source", FASHION_SOURCES),
       base().in("extra->>channel_name", FASHION_CHANNELS),
+      base().eq("category", "fashion"),
     ]);
-    const merged = [...((mags.data as Item[]) || []), ...((chans.data as Item[]) || [])]
+    const merged = [...((mags.data as Item[]) || []), ...((chans.data as Item[]) || []), ...((cats.data as Item[]) || [])]
       .sort((a, b) => b.collected_at.localeCompare(a.collected_at));
 
     // 인코딩 깨진 제목 제외 + 동일 URL 중복 제거
@@ -106,14 +108,17 @@ export default function FashionPage() {
 
   useEffect(() => { load(); }, [load]);
 
-  // 필터 키: 매거진은 source, 유튜브 패션 채널은 채널명
-  const keyOf = (i: Item) =>
-    FASHION_CHANNELS.includes(i.extra?.channel_name || "") ? `ch:${i.extra!.channel_name}` : i.source;
-  const present = [
-    ...FASHION_SOURCES.filter(s => items.some(i => keyOf(i) === s)).map(s => ({ key: s, label: FASHION_LABEL[s] })),
-    ...FASHION_CHANNELS.filter(c => items.some(i => keyOf(i) === `ch:${c}`)).map(c => ({ key: `ch:${c}`, label: `YouTube · ${c}` })),
-  ];
-  const shown = source === "all" ? items : items.filter(i => keyOf(i) === source);
+  // 필터 칩: 실제 데이터에 존재하는 키만, 건수 많은 순
+  const counts = new Map<string, { label: string; n: number }>();
+  for (const i of items) {
+    const k = fashionKey(i);
+    const cur = counts.get(k);
+    if (cur) cur.n += 1; else counts.set(k, { label: fashionLabel(i), n: 1 });
+  }
+  const present = Array.from(counts.entries())
+    .sort((x, y) => y[1].n - x[1].n)
+    .map(([key, v]) => ({ key, label: v.label }));
+  const shown = source === "all" ? items : items.filter(i => fashionKey(i) === source);
 
   const chip = (active: boolean) =>
     `px-3 py-1.5 text-xs font-mono rounded-lg border whitespace-nowrap transition-colors ${
@@ -133,7 +138,7 @@ export default function FashionPage() {
       <main className="max-w-6xl mx-auto px-6 py-8">
         <h1 className="text-2xl font-black">패션레이더</h1>
         <p className="mt-2 text-sm text-soft leading-relaxed">
-          국내외 패션·라이프스타일 매거진 기사와 패션 유튜브 채널 영상 모음. 밈이 아닌 기사·영상 콘텐츠이며,
+          국내외 패션·라이프스타일 매거진 기사, 패션 유튜브 채널 영상, 패션으로 분류된 게시물 모음. 밈이 아닌 콘텐츠가 포함되며,
           제목과 썸네일은 원문 링크 안내용으로만 표시됨.
         </p>
 

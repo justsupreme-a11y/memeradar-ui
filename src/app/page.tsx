@@ -8,7 +8,7 @@ import FlowChart from "./components/FlowChart";
 import TextListRow from "./components/TextListRow";
 import TrendTicker from "./components/TrendTicker";
 import DailyPicks from "./components/DailyPicks";
-import { FASHION_SOURCES, isFashionItem } from "@/lib/sources";
+import { FASHION_SOURCES, SOURCE_LABEL, isFashionItem } from "@/lib/sources";
 
 type Meme = {
   id: number;
@@ -60,7 +60,6 @@ const CATEGORIES: { key: Category; label: string }[] = [
   { key: "general",   label: "일반"     },
   { key: "food",      label: "푸드"     },
   { key: "celeb",     label: "셀럽"     },
-  { key: "fashion",   label: "패션"     },
   { key: "travel",    label: "여행"     },
   { key: "broadcast", label: "방송·연예" },
   { key: "fb",        label: "F&B"      },
@@ -72,21 +71,6 @@ const SORTS: { key: Sort; label: string }[] = [
   { key: "hot",    label: "🔥 핫한순" },
 ];
 
-const SOURCE_LABEL: Record<string, string> = {
-  gogumafarm:            "고구마팜",
-  google_trends:         "구글트렌드",
-  instiz:                "인스티즈",
-  kym:                   "KYM",
-  pannate:               "네이트판",
-  theqoo:                "더쿠",
-  youtube_channel_hype:  "YouTube 채널",
-  youtube_meme_ch:       "YouTube 밈채널",
-  youtube_trending_hype: "YouTube 트렌딩",
-  humoruniv:             "웃긴대학",
-  naver_datalab:         "네이버 데이터랩",
-  naver_realtime:        "네이버 실검",
-  giphy:                 "Giphy",
-};
 
 // naver(검색 API) 소스는 2026-09 제거 — sort=date 키워드 검색이라 관련성 필터가
 // 없고 카페/블로그 검색 특성상 썸네일도 없어 실제 밈이 아닌 정보성 글까지 섞여 품질 미달.
@@ -178,7 +162,7 @@ export default function Dashboard() {
 
     const { data } = await query;
     // 인코딩이 깨진 제목(U+FFFD)은 노출하지 않음
-    // 패션 채널(유튜브)은 /fashion으로 분리 — 채널명 기준이라 클라이언트에서 제외
+    // 패션 채널·category=fashion 항목은 /fashion으로 분리 — 클라이언트에서 제외
     setMemes((data || []).filter(m => !m.title.includes("\uFFFD") && !isFashionItem(m)));
     setLastUpdated(new Date().toLocaleTimeString("ko-KR"));
     setLoading(false);
