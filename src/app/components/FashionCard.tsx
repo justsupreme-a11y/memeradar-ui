@@ -1,0 +1,55 @@
+"use client";
+
+import { useState } from "react";
+import { fashionLabel } from "@/lib/sources";
+
+export type FashionItem = {
+  id: number;
+  title: string;
+  url: string;
+  source: string;
+  image_url: string | null;
+  category: string | null;
+  collected_at: string;
+  extra: { channel_name?: string } | null;
+};
+
+export function timeAgo(ts: string) {
+  const diff = Date.now() - new Date(ts).getTime();
+  const h = Math.floor(diff / 3600000);
+  if (h >= 24) return `${Math.floor(h / 24)}일 전`;
+  if (h > 0) return `${h}시간 전`;
+  return `${Math.max(1, Math.floor(diff / 60000))}분 전`;
+}
+
+// 카드 박스 없이 이미지 + 캡션만 두는 룩북식 구성. 패션 사진에 맞춰 4:5 세로 비율.
+export default function FashionCard({ item }: { item: FashionItem }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const showImage = !!item.image_url && !imgFailed;
+
+  return (
+    <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
+      <div className="aspect-[4/5] w-full overflow-hidden bg-border">
+        {showImage ? (
+          <img
+            src={item.image_url!}
+            alt=""
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <div className="flex h-full w-full items-end p-3 text-xs text-dim">이미지 없음</div>
+        )}
+      </div>
+      <h3 className="mt-3 line-clamp-2 text-[15px] font-semibold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
+        {item.title}
+      </h3>
+      <div className="mt-1.5 flex items-baseline justify-between gap-3 text-xs text-soft">
+        <span className="truncate">{fashionLabel(item)}</span>
+        <span className="shrink-0 text-dim">{timeAgo(item.collected_at)}</span>
+      </div>
+    </a>
+  );
+}
