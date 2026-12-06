@@ -23,6 +23,16 @@ export function isFashionItem(m: WithExtra): boolean {
   return FASHION_SOURCES.includes(m.source) || FASHION_CHANNELS.includes(m.extra?.channel_name || "");
 }
 
+// 홈 피드에서 숨기는 소스 — 운영자 판단(가독성). 과거 수집분도 함께 숨김.
+export const HIDDEN_SOURCES = ["kym", "humoruniv"];
+
+// 음악 영상(MV·가사·오디오 등) — 유튜브 카테고리 10 또는 제목 패턴. 과거 수집분(카테고리 정보 없음)은 제목으로 거름.
+const MUSIC_TITLE = /official|m\/v|\bmv\b|music video|lyric|뮤직비디오|가사|playlist|플레이리스트|audio|\bost\b/i;
+export function isMusicItem(m: { source: string; title: string; extra?: { category_id?: string } | null }): boolean {
+  if (!m.source.startsWith("youtube")) return false;
+  return m.extra?.category_id === "10" || MUSIC_TITLE.test(m.title);
+}
+
 // 소스 표시명 — 홈과 패션레이더가 공유
 export const SOURCE_LABEL: Record<string, string> = {
   gogumafarm:            "고구마팜",
