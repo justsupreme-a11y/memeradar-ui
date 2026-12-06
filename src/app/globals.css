@@ -2,7 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 기본(밈레이더) 팔레트 — 값은 이전 하드코딩 색과 동일. 라우트별로 이 변수를 덮어써 테마를 바꾼다. */
+:root {
+  --c-bg:      10 10 10;
+  --c-surface: 17 17 17;
+  --c-border:  30 30 30;
+  --c-muted:   58 58 58;
+  --c-dim:     107 107 107;
+  --c-soft:    160 160 160;
+  --c-primary: 232 232 232;
+  --c-accent:  200 255 61;
+}
+
+/* 폰트 역할: --font-display(로고·큰 제목), mono(라벨·수치). 밈레이더=픽셀 모노, 패션레이더는 fashion/layout에서 세리프로 덮어씀 */
+:root {
+  --font-display: "GalmuriMono11", "DM Mono", ui-monospace, monospace;
+  --font-mono: "GalmuriMono11", "DM Mono", ui-monospace, monospace;
+}
+
 body {
-  background: #0a0a0a;
-  color: #e8e8e8;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-primary));
 }

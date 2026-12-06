@@ -1,5 +1,6 @@
 "use client";
 
+import Wordmark from "./components/Wordmark";
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/lib/supabase";
 import MemeCard from "./components/MemeCard";
@@ -244,7 +245,7 @@ export default function Dashboard() {
       {/* 헤더 */}
       <header className="border-b border-border px-6 py-4 flex items-center justify-between sticky top-0 bg-bg z-10">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-lg tracking-tight whitespace-nowrap">밈레이더</span>
+          <Wordmark name="밈레이더" href="/" />
           <span className="flex items-center gap-1.5 text-xs text-dim font-mono">
             <span className="live-dot w-1.5 h-1.5 rounded-full bg-indep inline-block" />
             LIVE
