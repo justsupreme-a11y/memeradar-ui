@@ -86,13 +86,12 @@ export default function FashionPage() {
         .order("collected_at", { ascending: false })
         .limit(200);
 
-    // 매거진은 source, 유튜브 패션 채널은 extra.channel_name, 그 외는 category=fashion으로 각각 조회 후 병합
-    const [mags, chans, cats] = await Promise.all([
+    // 매거진은 source로, 유튜브 패션 채널은 extra.channel_name으로 각각 조회 후 병합
+    const [mags, chans] = await Promise.all([
       base().in("source", FASHION_SOURCES),
       base().in("extra->>channel_name", FASHION_CHANNELS),
-      base().eq("category", "fashion"),
     ]);
-    const merged = [...((mags.data as Item[]) || []), ...((chans.data as Item[]) || []), ...((cats.data as Item[]) || [])]
+    const merged = [...((mags.data as Item[]) || []), ...((chans.data as Item[]) || [])]
       .sort((a, b) => b.collected_at.localeCompare(a.collected_at));
 
     // 인코딩 깨진 제목 제외 + 동일 URL 중복 제거
@@ -138,7 +137,7 @@ export default function FashionPage() {
       <main className="max-w-6xl mx-auto px-6 py-8">
         <h1 className="text-2xl font-black">패션레이더</h1>
         <p className="mt-2 text-sm text-soft leading-relaxed">
-          국내외 패션·라이프스타일 매거진 기사, 패션 유튜브 채널 영상, 패션으로 분류된 게시물 모음. 밈이 아닌 콘텐츠가 포함되며,
+          국내외 패션·라이프스타일 매거진 기사와 패션 유튜브 채널 영상 모음. 밈이 아닌 기사·영상 콘텐츠이며,
           제목과 썸네일은 원문 링크 안내용으로만 표시됨.
         </p>
 

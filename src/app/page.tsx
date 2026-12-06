@@ -60,6 +60,7 @@ const CATEGORIES: { key: Category; label: string }[] = [
   { key: "general",   label: "일반"     },
   { key: "food",      label: "푸드"     },
   { key: "celeb",     label: "셀럽"     },
+  { key: "fashion",   label: "패션"     },
   { key: "travel",    label: "여행"     },
   { key: "broadcast", label: "방송·연예" },
   { key: "fb",        label: "F&B"      },
@@ -162,7 +163,7 @@ export default function Dashboard() {
 
     const { data } = await query;
     // 인코딩이 깨진 제목(U+FFFD)은 노출하지 않음
-    // 패션 채널·category=fashion 항목은 /fashion으로 분리 — 클라이언트에서 제외
+    // 패션 채널(유튜브)은 /fashion으로 분리 — 채널명 기준이라 클라이언트에서 제외
     setMemes((data || []).filter(m => !m.title.includes("\uFFFD") && !isFashionItem(m)));
     setLastUpdated(new Date().toLocaleTimeString("ko-KR"));
     setLoading(false);

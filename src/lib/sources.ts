@@ -17,13 +17,10 @@ export const FASHION_CHANNELS = ["호호시", "봄태규", "옆집언니최실�
 
 type WithExtra = { source: string; category?: string | null; extra?: { channel_name?: string } | null };
 
-// 패션레이더 대상: 패션 매거진 소스 / 패션 유튜브 채널 / category가 fashion으로 분류된 모든 항목
+// 패션레이더 대상: 패션 매거진 소스 / 패션 유튜브 채널.
+// category=fashion은 제목 키워드 자동 분류라 오분류가 있어(예: 카리나 산타복 밈) 기준에서 제외 — 홈에 남김.
 export function isFashionItem(m: WithExtra): boolean {
-  return (
-    FASHION_SOURCES.includes(m.source) ||
-    FASHION_CHANNELS.includes(m.extra?.channel_name || "") ||
-    m.category === "fashion"
-  );
+  return FASHION_SOURCES.includes(m.source) || FASHION_CHANNELS.includes(m.extra?.channel_name || "");
 }
 
 // 소스 표시명 — 홈과 패션레이더가 공유
