@@ -8,6 +8,7 @@ import FlowChart from "./components/FlowChart";
 import TextListRow from "./components/TextListRow";
 import TrendTicker from "./components/TrendTicker";
 import DailyPicks from "./components/DailyPicks";
+import { FASHION_SOURCES } from "@/lib/sources";
 
 type Meme = {
   id: number;
@@ -74,9 +75,6 @@ const SORTS: { key: Sort; label: string }[] = [
 const SOURCE_LABEL: Record<string, string> = {
   gogumafarm:            "고구마팜",
   google_trends:         "구글트렌드",
-  gqkorea:               "GQ Korea",
-  hypebeast:             "Hypebeast KR",
-  hypebeast_en:          "Hypebeast EN",
   instiz:                "인스티즈",
   kym:                   "KYM",
   pannate:               "네이트판",
@@ -112,8 +110,7 @@ const SOURCE_FIT_WEIGHT: Record<string, number> = {
   youtube_channel_hype: 1.2,
   // 일반 유튜브 트렌딩 — 공식 MV·예고편 등 비(非)밈 콘텐츠가 섞여 있어 더 낮게
   youtube_trending_hype: 0.8,
-  // 라이프스타일 매거진 — 밈이 아니라 뉴스성 콘텐츠라 최하위
-  gqkorea: 0.3, hypebeast: 0.3, hypebeast_en: 0.3,
+  // 패션 매거진(gqkorea, hypebeast 등)은 2026-12 /fashion 페이지로 분리되어 홈 피드에 없음
 };
 const DEFAULT_FIT_WEIGHT = 0.6;
 
@@ -164,6 +161,8 @@ export default function Dashboard() {
       .from("memes")
       .select("*")
       .gte("collected_at", since)
+      // 패션 매거진 기사는 /fashion 페이지로 분리 — 이전 수집분도 여기서 제외
+      .not("source", "in", `(${FASHION_SOURCES.join(",")})`)
       .order(orderCol, { ascending })
       .limit(200);
 
@@ -267,6 +266,7 @@ export default function Dashboard() {
         </div>
         <div className="flex items-center gap-4 text-xs text-dim font-mono">
           <a href="/weekly" className="text-indep hover:underline whitespace-nowrap">주간 밈</a>
+          <a href="/fashion" className="hover:text-primary whitespace-nowrap">패션</a>
           <span className="hidden sm:inline">업데이트 {lastUpdated}</span>
           <button
             onClick={fetchMemes}
