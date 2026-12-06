@@ -6,6 +6,7 @@ import Wordmark from "../../components/Wordmark";
 import { supabase } from "@/lib/supabase";
 import { FASHION_CHANNELS, FASHION_SOURCES } from "@/lib/sources";
 import FashionCard, { type FashionItem } from "../../components/FashionCard";
+import PopupSection from "../../components/PopupSection";
 import {
   SALES, SALE_AS_OF, daysBetween, fmtRange, saleStatus, type Sale,
 } from "@/data/weeklyFashion";
@@ -137,6 +138,8 @@ export default function FashionWeeklyPage() {
             {picks.map(i => <FashionCard key={i.id} item={i} />)}
           </div>
         </section>
+
+        <PopupSection today={today} />
 
         <Group title="최근 종료된 세일" rows={by("ended")} today={today} />
 
