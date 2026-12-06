@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Wordmark from "../../components/Wordmark";
 import { supabase } from "@/lib/supabase";
 import { FASHION_CHANNELS, FASHION_SOURCES } from "@/lib/sources";
 import FashionCard, { type FashionItem } from "../../components/FashionCard";
@@ -48,7 +49,7 @@ function SaleRow({ s, today }: { s: Sale; today: string }) {
 function Group({ title, rows, today, empty }: { title: string; rows: Sale[]; today: string; empty?: string }) {
   return (
     <section className="mt-14">
-      <h2 className="text-2xl font-black tracking-[-0.03em]">
+      <h2 className="font-display text-2xl font-bold tracking-[-0.02em]">
         {title} <span className="ml-1 text-base font-medium text-dim">{rows.length}</span>
       </h2>
       {rows.length === 0 ? (
@@ -109,13 +110,16 @@ export default function FashionWeeklyPage() {
 
   return (
     <div className="fashion-page min-h-screen bg-bg text-primary">
-      <header className="flex items-center justify-between px-5 py-4 text-sm sm:px-8">
-        <Link href="/" className="font-medium text-soft hover:text-primary">밈레이더</Link>
-        <Link href="/fashion" className="font-semibold text-accent underline-offset-4 hover:underline">패션레이더</Link>
+      <header className="flex items-center justify-between border-b border-border px-5 py-4 text-sm sm:px-8">
+        <Wordmark name="패션레이더" href="/fashion" />
+        <nav className="flex items-center gap-5 text-xs">
+          <Link href="/fashion/weekly" className="font-semibold text-accent">주간 패션</Link>
+          <Link href="/" className="text-soft hover:text-primary">밈레이더</Link>
+        </nav>
       </header>
 
       <main className="mx-auto max-w-4xl px-5 pb-20 pt-6 sm:px-8">
-        <h1 className="text-[clamp(2.75rem,10vw,6rem)] font-black leading-[0.92] tracking-[-0.05em] text-accent">
+        <h1 className="font-display text-[clamp(2.75rem,10vw,6rem)] font-black leading-[0.95] tracking-[-0.04em] text-accent">
           주간 패션
         </h1>
         <p className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-soft">
@@ -127,7 +131,7 @@ export default function FashionWeeklyPage() {
         <Group title="곧 시작하는 세일" rows={by("upcoming")} today={today} empty="예정된 세일 정보 없음." />
 
         <section className="mt-14">
-          <h2 className="text-2xl font-black tracking-[-0.03em]">이번 주 패션 콘텐츠</h2>
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em]">이번 주 패션 콘텐츠</h2>
           <p className="mt-2 text-sm text-soft">최근 7일간 수집된 매거진 기사와 영상. 출처별 최대 2건.</p>
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
             {picks.map(i => <FashionCard key={i.id} item={i} />)}

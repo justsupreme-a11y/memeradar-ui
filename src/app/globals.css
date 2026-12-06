@@ -14,7 +14,14 @@
   --c-accent:  200 255 61;
 }
 
+/* 폰트 역할: --font-display(로고·큰 제목), mono(라벨·수치). 밈레이더=픽셀 모노, 패션레이더는 fashion/layout에서 세리프로 덮어씀 */
+:root {
+  --font-display: "GalmuriMono11", "DM Mono", ui-monospace, monospace;
+  --font-mono: "GalmuriMono11", "DM Mono", ui-monospace, monospace;
+}
+
 body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   background: rgb(var(--c-bg));
   color: rgb(var(--c-primary));
 }

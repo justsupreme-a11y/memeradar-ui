@@ -4,8 +4,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        mono: ["'DM Mono'", "monospace"],
-        sans: ["'Pretendard'", "sans-serif"],
+        mono: ["var(--font-mono)"],
+        display: ["var(--font-display)"],
+        sans: ["'Pretendard Variable'", "Pretendard", "sans-serif"],
       },
       colors: {
         // 색은 CSS 변수(globals.css)로 정의 — 라우트별 테마 전환용. 기본값은 기존 다크 팔레트와 동일.

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Wordmark from "../components/Wordmark";
 import { supabase } from "@/lib/supabase";
 import { FASHION_CHANNELS, FASHION_SOURCES, fashionKey, fashionLabel } from "@/lib/sources";
 import FashionCard, { type FashionItem } from "../components/FashionCard";
@@ -72,15 +73,16 @@ export default function FashionPage() {
 
   return (
     <div className="fashion-page min-h-screen bg-bg text-primary">
-      <header className="flex items-center justify-between px-5 py-4 text-sm sm:px-8">
-        <Link href="/" className="font-medium text-soft hover:text-primary">밈레이더</Link>
-        <Link href="/fashion/weekly" className="font-semibold text-accent underline-offset-4 hover:underline">
-          주간 패션
-        </Link>
+      <header className="flex items-center justify-between border-b border-border px-5 py-4 text-sm sm:px-8">
+        <Wordmark name="패션레이더" href="/fashion" />
+        <nav className="flex items-center gap-5 text-xs">
+          <Link href="/fashion/weekly" className="font-semibold text-accent">주간 패션</Link>
+          <Link href="/" className="text-soft hover:text-primary">밈레이더</Link>
+        </nav>
       </header>
 
       <main className="mx-auto max-w-6xl px-5 pb-16 pt-6 sm:px-8">
-        <h1 className="text-[clamp(3.25rem,13vw,8.5rem)] font-black leading-[0.9] tracking-[-0.05em] text-accent">
+        <h1 className="font-display text-[clamp(3rem,12vw,8rem)] font-black leading-[0.95] tracking-[-0.04em] text-accent">
           패션레이더
         </h1>
         <p className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-soft">

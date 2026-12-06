@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Wordmark from "../components/Wordmark";
 import { WEEKS } from "@/data/weekly";
 
 export const metadata: Metadata = {
@@ -20,11 +21,14 @@ export default function WeeklyPage() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-border px-6 py-4 flex items-center justify-between">
-        <span className="font-mono text-lg tracking-tight">밈레이더</span>
-        <Link href="/" className="text-xs font-mono text-soft hover:text-primary">실시간 피드 →</Link>
+        <Wordmark name="밈레이더" href="/" />
+        <nav className="flex items-center gap-4 text-xs font-mono text-soft">
+          <Link href="/" className="hover:text-primary">실시간 피드</Link>
+          <Link href="/fashion" className="hover:text-primary">패션레이더</Link>
+        </nav>
       </header>
       <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
-        <h1 className="text-4xl font-black leading-tight">{week.title}<br />써도 되는 밈 <span style={{ color: LIME }}>{week.memes.length}개</span></h1>
+        <h1 className="font-display text-3xl font-bold leading-snug sm:text-4xl">{week.title}<br />써도 되는 밈 <span style={{ color: LIME }}>{week.memes.length}개</span></h1>
         <p className="mt-3 text-sm text-soft">{week.range} · {week.asOf} 기준 · 상태와 브랜드 사용은 에디터 판단</p>
         <ol className="mt-6 space-y-4">
           {week.memes.map((m, i) => (

@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 // Ice #EEF0F8 / Indigo ink #181C44 / Slate #5B6088 / Mist #CDD2EA / Cobalt #2336F0
 const FASHION_THEME = `
 :root {
+  --font-display: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --font-mono: "Pretendard Variable", Pretendard, sans-serif;
   --c-bg:      238 240 248;
   --c-surface: 255 255 255;
   --c-border:  205 210 234;

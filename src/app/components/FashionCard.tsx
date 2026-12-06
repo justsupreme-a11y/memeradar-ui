@@ -43,7 +43,7 @@ export default function FashionCard({ item }: { item: FashionItem }) {
           <div className="flex h-full w-full items-end p-3 text-xs text-dim">이미지 없음</div>
         )}
       </div>
-      <h3 className="mt-3 line-clamp-2 text-[15px] font-semibold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
+      <h3 className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
         {item.title}
       </h3>
       <div className="mt-1.5 flex items-baseline justify-between gap-3 text-xs text-soft">
