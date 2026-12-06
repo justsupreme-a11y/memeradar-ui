@@ -9,7 +9,7 @@ import FlowChart from "./components/FlowChart";
 import TextListRow from "./components/TextListRow";
 import TrendTicker from "./components/TrendTicker";
 import DailyPicks from "./components/DailyPicks";
-import { FASHION_SOURCES, SOURCE_LABEL, isFashionItem } from "@/lib/sources";
+import { FASHION_SOURCES, REMOVED_SOURCES, SOURCE_LABEL, isBelowSourceThreshold, isFashionItem } from "@/lib/sources";
 
 type Meme = {
   id: number;
@@ -90,8 +90,8 @@ const TREND_SOURCES = new Set(["google_trends", "naver_datalab", "naver_realtime
 // 상위 5건만 먼저 보여주는 에디토리얼 레이어를 얹는다.
 const SOURCE_FIT_WEIGHT: Record<string, number> = {
   // 진짜 밈·유머 커뮤니티
-  kym: 1.5, humoruniv: 1.5, theqoo: 1.5, pannate: 1.5, instiz: 1.5,
-  youtube_meme_ch: 1.5, giphy: 1.4, gogumafarm: 1.3,
+  humoruniv: 1.5, theqoo: 1.5, pannate: 1.5, instiz: 1.5,
+  youtube_meme_ch: 1.5, gogumafarm: 1.3,
   // 큐레이션된 채널 하이프 — 믿을 만하지만 커뮤니티보단 한 단계 낮게
   youtube_channel_hype: 1.2,
   // 일반 유튜브 트렌딩 — 공식 MV·예고편 등 비(非)밈 콘텐츠가 섞여 있어 더 낮게
@@ -149,6 +149,8 @@ export default function Dashboard() {
       .gte("collected_at", since)
       // 패션 매거진 기사는 /fashion 페이지로 분리 — 이전 수집분도 여기서 제외
       .not("source", "in", `(${FASHION_SOURCES.join(",")})`)
+      // KYM·Giphy는 2026-12 수집 중단 — 이전 수집분도 피드에서 제외
+      .not("source", "in", `(${REMOVED_SOURCES.join(",")})`)
       .order(orderCol, { ascending })
       .limit(200);
 
@@ -165,7 +167,7 @@ export default function Dashboard() {
     const { data } = await query;
     // 인코딩이 깨진 제목(U+FFFD)은 노출하지 않음
     // 패션 채널(유튜브)은 /fashion으로 분리 — 채널명 기준이라 클라이언트에서 제외
-    setMemes((data || []).filter(m => !m.title.includes("\uFFFD") && !isFashionItem(m)));
+    setMemes((data || []).filter(m => !m.title.includes("\uFFFD") && !isFashionItem(m) && !isBelowSourceThreshold(m)));
     setLastUpdated(new Date().toLocaleTimeString("ko-KR"));
     setLoading(false);
   }, [tab, period, category, sort]);
