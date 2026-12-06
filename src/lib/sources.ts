@@ -23,12 +23,26 @@ export function isFashionItem(m: WithExtra): boolean {
   return FASHION_SOURCES.includes(m.source) || FASHION_CHANNELS.includes(m.extra?.channel_name || "");
 }
 
+// 2026-12 수집 중단 소스(KYM·Giphy) — 크롤러에서 제거됨. 기존 수집분은 DB에 남아 있으므로
+// 피드 쿼리에서 제외해 노출하지 않는다 (데이터 삭제는 별도 판단).
+export const REMOVED_SOURCES = ["kym", "giphy"];
+
+// 2026-12부터 웃긴대학은 조회수 5000 이상, 유튜브는 10000 이상만 수집 —
+// 이전 수집분 중 기준 미만 건도 홈 피드에서 노출 제외
+export const HUMORUNIV_MIN_VIEWS = 5000;
+export const YOUTUBE_MIN_VIEWS = 10000;
+export function isBelowSourceThreshold(m: { source: string; view_count?: number | null }): boolean {
+  const views = m.view_count || 0;
+  if (m.source === "humoruniv") return views < HUMORUNIV_MIN_VIEWS;
+  if (m.source.startsWith("youtube_")) return views < YOUTUBE_MIN_VIEWS;
+  return false;
+}
+
 // 소스 표시명 — 홈과 패션레이더가 공유
 export const SOURCE_LABEL: Record<string, string> = {
   gogumafarm:            "고구마팜",
   google_trends:         "구글트렌드",
   instiz:                "인스티즈",
-  kym:                   "KYM",
   pannate:               "네이트판",
   theqoo:                "더쿠",
   youtube_channel_hype:  "YouTube 채널",
@@ -37,7 +51,6 @@ export const SOURCE_LABEL: Record<string, string> = {
   humoruniv:             "웃긴대학",
   naver_datalab:         "네이버 데이터랩",
   naver_realtime:        "네이버 실검",
-  giphy:                 "Giphy",
 };
 
 export function fashionLabel(m: WithExtra): string {
