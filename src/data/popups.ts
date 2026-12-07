@@ -2,7 +2,7 @@
 // 브랜드명·기간·주소·카테고리 사실 정보만 옮기고, 이미지·소개글은 가져오지 않음. 항목마다 출처 링크 표기.
 // 날짜는 KST 기준 YYYY-MM-DD. 기준일 이후 변동 가능하므로 원문 확인을 우선할 것.
 
-export const POPUP_AS_OF = "2026-12-06";
+export const POPUP_AS_OF = "2026-12-07";
 export const POPUP_SOURCE_NAME = "위픽레터 성수 팝업 가이드";
 export const POPUP_SOURCE_URL = "https://letter.wepick.kr/original/popup-guide";
 
