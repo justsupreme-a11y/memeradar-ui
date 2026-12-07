@@ -8,7 +8,7 @@ type Meme = {
   url: string;
   source: string;
   platform: string;
-  image_url: string;
+  image_url: string | null;
   view_count: number;
   like_count: number;
   flow_type: string | null;
@@ -47,6 +47,7 @@ export default function DailyPicks({ picks, sourceLabel, velocityGrade, onClick 
             key={meme.id}
             meme={meme}
             index={i}
+            showRank
             sourceLabel={sourceLabel(meme.source)}
             velocityGrade={velocityGrade(meme.velocity_score)}
             onClick={() => onClick(meme)}
