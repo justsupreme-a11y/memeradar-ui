@@ -1,7 +1,7 @@
 // 주간 패션 > 브랜드 세일 정보. 기준일 이후 변동 가능하므로 링크의 공식 안내를 우선 확인할 것.
 // 날짜는 KST 기준 YYYY-MM-DD. 상태(진행 중/예정/종료)는 페이지에서 오늘 날짜로 계산.
 
-export const SALE_AS_OF = "2026-12-06";
+export const SALE_AS_OF = "2026-12-07";
 
 export type SaleKind = "백화점" | "온라인 플랫폼" | "브랜드" | "오프라인";
 
@@ -110,6 +110,29 @@ export const SALES: Sale[] = [
     note: "300여 개 키즈 브랜드의 겨울 패션·토이·유아용품. 성인 패션 행사가 아님.",
     source: "뉴스핌",
     url: "https://www.newspim.com/news/view/20261202000037",
+  },
+  {
+    id: "ably-holiday-26",
+    name: "에이블리 홀리데이",
+    kind: "온라인 플랫폼",
+    start: "2026-12-07",
+    end: "2026-12-15",
+    discount: "전 상품 최대 13% 쿠폰",
+    note: "3,800여 마켓 참여. 홀리데이 쿠폰팩(전 상품 최대 13%, 뷰티·라이프 10%), 인기 패션 상품 최대 20% 쿠폰, 3일 단위 '연말룩 타임 특가' 3회.",
+    source: "핀포인트뉴스",
+    url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511540",
+  },
+  {
+    id: "29cm-footwear-club-2612",
+    name: "29CM 풋웨어클럽",
+    kind: "온라인 플랫폼",
+    start: "2026-12-03",
+    end: "2026-12-10",
+    discount: "최대 60%",
+    note: "스니커즈·로퍼·부츠 등 슈즈 기획전. 14% 상품 쿠폰(최대 1.7만원), 15만원 이상 2.5만원 장바구니 쿠폰. 쿠폰은 참여 상품만 적용.",
+    source: "29CM 기획전 페이지",
+    url: "https://www.29cm.co.kr/content/category-collection/2026/12/footwear-club",
+    caveat: "기간은 쿠폰 사용 기간(12/3 10:00~12/10 09:59) 기준. 행사 전체 기간은 확인 필요",
   },
   {
     id: "ably-ebf-26",
