@@ -25,3 +25,6 @@ body {
   background: rgb(var(--c-bg));
   color: rgb(var(--c-primary));
 }
+
+/* <details> 기본 삼각형 마커 제거 (Safari 포함) */
+summary::-webkit-details-marker { display: none; }

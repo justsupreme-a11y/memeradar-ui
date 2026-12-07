@@ -274,44 +274,45 @@ export default function Dashboard() {
 
       <main className="max-w-6xl mx-auto px-6 py-8">
 
-        {/* ── 서비스 설명 ── */}
-        <div className="mb-8">
-          <p className="text-sm text-dim font-mono mb-3">
-            국내외 커뮤니티·SNS·검색어를 실시간 수집해 밈·트렌드를 한눈에 보여줍니다
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {SOURCES.map(s => (
-              <span
-                key={s}
-                className="text-xs font-mono px-2 py-1 bg-surface border border-border rounded-lg text-dim"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
+        {/* ── 서비스 설명 + 수집 현황 (2026-12 정돈: 통계·차트·소스 목록은 접어서 보존, 첫 화면은 콘텐츠부터) ── */}
+        <details className="group/status mb-6">
+          <summary className="flex items-center justify-between gap-3 cursor-pointer list-none select-none text-xs font-mono text-dim hover:text-soft transition-colors">
+            <span className="truncate">국내외 커뮤니티·SNS·검색어 실시간 수집 · {stats.total}건</span>
+            <span className="flex-shrink-0">
+              수집 현황 <span className="inline-block transition-transform group-open/status:rotate-180">▾</span>
+            </span>
+          </summary>
 
-        {/* 통계 카드 */}
-        <div className="grid grid-cols-3 gap-3 mb-8">
-          {[
-            { label: "전체 수집",  value: stats.total,    color: "#e8e8e8" },
-            { label: "국내",       value: stats.domestic, color: "#10b981" },
-            { label: "해외 유입",  value: stats.inflow,   color: "#3b82f6" },
-          ].map(s => (
-            <div key={s.label} className="bg-surface border border-border rounded-xl p-4 fade-up">
-              <div className="text-xs text-dim font-mono mb-1">{s.label}</div>
-              <div className="text-2xl font-mono font-light" style={{ color: s.color }}>
-                {s.value}
-              </div>
+          <div className="mt-4 flex flex-col gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {SOURCES.map(s => (
+                <span key={s} className="text-[11px] font-mono px-2 py-0.5 border border-border rounded-md text-dim">
+                  {s}
+                </span>
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* 플로우 차트 */}
-        <div className="bg-surface border border-border rounded-xl p-4 mb-6">
-          <div className="text-xs text-dim font-mono mb-3">소스별 수집 현황</div>
-          <FlowChart memes={memes} />
-        </div>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: "전체 수집",  value: stats.total,    color: "#e8e8e8" },
+                { label: "국내",       value: stats.domestic, color: "#10b981" },
+                { label: "해외 유입",  value: stats.inflow,   color: "#3b82f6" },
+              ].map(s => (
+                <div key={s.label} className="bg-surface border border-border rounded-xl p-4">
+                  <div className="text-xs text-dim font-mono mb-1">{s.label}</div>
+                  <div className="text-2xl font-mono font-light" style={{ color: s.color }}>
+                    {s.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-surface border border-border rounded-xl p-4">
+              <div className="text-xs text-dim font-mono mb-3">소스별 수집 현황</div>
+              <FlowChart memes={memes} />
+            </div>
+          </div>
+        </details>
 
         {/* 실시간 트렌드 키워드 — 검색어+수치 시그널, 콘텐츠 피드와 분리 */}
         {!loading && <TrendTicker items={trendTop} />}
