@@ -9,6 +9,7 @@ import FlowChart from "./components/FlowChart";
 import TextListRow from "./components/TextListRow";
 import TrendTicker from "./components/TrendTicker";
 import DailyPicks from "./components/DailyPicks";
+import { normalizeImageUrl } from "@/lib/thumb";
 import { FASHION_SOURCES, REMOVED_SOURCES, SOURCE_LABEL, isBelowSourceThreshold, isFashionItem } from "@/lib/sources";
 
 type Meme = {
@@ -17,7 +18,7 @@ type Meme = {
   url: string;
   source: string;
   platform: string;
-  image_url: string;
+  image_url: string | null;
   view_count: number;
   like_count: number;
   flow_type: string | null;
@@ -167,7 +168,12 @@ export default function Dashboard() {
     const { data } = await query;
     // 인코딩이 깨진 제목(U+FFFD)은 노출하지 않음
     // 패션 채널(유튜브)은 /fashion으로 분리 — 채널명 기준이라 클라이언트에서 제외
-    setMemes((data || []).filter(m => !m.title.includes("\uFFFD") && !isFashionItem(m) && !isBelowSourceThreshold(m)));
+    setMemes(
+      (data || [])
+        .filter(m => !m.title.includes("\uFFFD") && !isFashionItem(m) && !isBelowSourceThreshold(m))
+        // 웃대 thumb.php → 원본, 기본 이미지 → null (thumb.ts 참고)
+        .map(m => ({ ...m, image_url: normalizeImageUrl(m.image_url) }))
+    );
     setLastUpdated(new Date().toLocaleTimeString("ko-KR"));
     setLoading(false);
   }, [tab, period, category, sort]);

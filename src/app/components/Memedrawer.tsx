@@ -25,7 +25,7 @@ type Meme = {
   url: string;
   source: string;
   platform: string;
-  image_url: string;
+  image_url: string | null;
   view_count: number;
   like_count: number;
   flow_type: string | null;
@@ -195,7 +195,7 @@ export default function MemeDrawer({ meme, sourceLabel, velocityGrade, onClose }
               <img
                 src={meme.image_url}
                 alt={meme.title}
-                className="w-full object-cover max-h-52"
+                className="w-full object-contain max-h-80 bg-bg"
                 onError={e => { (e.target as HTMLImageElement).style.display = "none"; }}
               />
             </div>

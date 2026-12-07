@@ -64,3 +64,17 @@ export function fashionKey(m: WithExtra): string {
   const ch = m.extra?.channel_name;
   return ch && FASHION_CHANNELS.includes(ch) ? `ch:${ch}` : m.source;
 }
+
+// 썸네일 없는 카드의 배경 톤 — 출처별로 고정해 텍스트 카드도 출처가 한눈에 구분되게 한다.
+// 채도를 낮춘 단색 위주로, 다크 배경에서 과하게 튀지 않도록 카드에서 저농도로 사용.
+export const SOURCE_TONE: Record<string, string> = {
+  theqoo:                "#3b82f6",
+  instiz:                "#a855f7",
+  pannate:               "#ec4899",
+  humoruniv:             "#f97316",
+  gogumafarm:            "#eab308",
+  youtube_channel_hype:  "#ef4444",
+  youtube_meme_ch:       "#ef4444",
+  youtube_trending_hype: "#ef4444",
+};
+export const DEFAULT_TONE = "#6b6b6b";

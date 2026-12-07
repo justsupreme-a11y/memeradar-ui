@@ -1,26 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { SOURCE_TONE, DEFAULT_TONE } from "@/lib/sources";
 
+// 카드 정보 위계 (2026-12 정돈):
+//  썸네일 = 이미지만, 오버레이 뱃지는 최소화 (순위·급상승만)
+//  본문   = 제목 2줄 + 메타 1줄 (출처 · 시간 · 조회)
+// 흐름(유입/역수출)·교차검증은 메타 줄 텍스트로 내려 이미지 위를 깨끗하게 유지.
 const FLOW_META: Record<string, { label: string; color: string; tooltip: string }> = {
-  inflow:      { label: "🌐 유입",   color: "#3b82f6", tooltip: "해외에서 국내로 유입된 트렌드" },
-  independent: { label: "🇰🇷 독립",  color: "#10b981", tooltip: "국내에서 독립적으로 생성된 밈" },
-  export:      { label: "📤 역수출", color: "#f97316", tooltip: "국내에서 해외로 역수출된 밈" },
+  inflow: { label: "해외 유입", color: "#3b82f6", tooltip: "해외에서 국내로 유입된 트렌드" },
+  export: { label: "역수출",   color: "#f97316", tooltip: "국내에서 해외로 역수출된 밈" },
+  // independent(국내 독립)는 기본값이라 표시하지 않음
 };
-
-// 썸네일이 없는 소스를 위한 카테고리별 플레이스홀더 — 이미지가 없어도
-// 그리드 전체가 텍스트 나열처럼 보이지 않도록 카테고리색 + 아이콘으로 시각 리듬을 맞춘다
-const CATEGORY_PLACEHOLDER: Record<string, { emoji: string; tint: string }> = {
-  trend:     { emoji: "🔥", tint: "#f97316" },
-  general:   { emoji: "💬", tint: "#6b6b6b" },
-  food:      { emoji: "🍔", tint: "#eab308" },
-  celeb:     { emoji: "👑", tint: "#a855f7" },
-  fashion:   { emoji: "👗", tint: "#ec4899" },
-  travel:    { emoji: "✈️", tint: "#06b6d4" },
-  broadcast: { emoji: "📺", tint: "#3b82f6" },
-  fb:        { emoji: "🍽️", tint: "#10b981" },
-};
-const DEFAULT_PLACEHOLDER = { emoji: "📰", tint: "#3a3a3a" };
 
 type Props = {
   meme: {
@@ -39,45 +30,34 @@ type Props = {
   index: number;
   sourceLabel: string;
   velocityGrade: number;
+  showRank?: boolean;
   onClick: () => void;
 };
 
-function VelocityBadge({ grade }: { grade: number }) {
-  if (grade === 0) return null;
-  const flames = "🔥".repeat(Math.min(grade, 5));
-  const label  = ["", "미온", "확산", "상승", "급상승", "폭발"][grade] || "";
-  return (
-    <span
-      className="text-[11px] font-mono px-1.5 py-0.5 rounded-md border leading-none"
-      style={{
-        color:           grade >= 4 ? "#f97316" : grade >= 2 ? "#eab308" : "#6b6b6b",
-        borderColor:     grade >= 4 ? "#f97316" : grade >= 2 ? "#eab308" : "#3a3a3a",
-        backgroundColor: grade >= 4 ? "#f9731618" : grade >= 2 ? "#eab30818" : "#3a3a3a18",
-      }}
-      title={`확산 속도 ${label} (${grade}/5)`}
-    >
-      {flames}
-    </span>
-  );
+function compactNumber(n: number): string {
+  if (n >= 10000) return `${(n / 10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "")}만`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}천`;
+  return n.toLocaleString();
 }
 
-export default function MemeCard({ meme, index, sourceLabel, velocityGrade, onClick }: Props) {
-  const [copied, setCopied]     = useState(false);
+function timeAgo(ts: string) {
+  const diff = Date.now() - new Date(ts).getTime();
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  if (h > 24) return `${Math.floor(h / 24)}일 전`;
+  if (h > 0)  return `${h}시간 전`;
+  return `${m}분 전`;
+}
+
+export default function MemeCard({ meme, index, sourceLabel, velocityGrade, showRank, onClick }: Props) {
+  const [copied, setCopied]       = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
   const flow = FLOW_META[meme.flow_type || ""] || null;
-  const placeholder = CATEGORY_PLACEHOLDER[meme.category || ""] || DEFAULT_PLACEHOLDER;
+  const tone = SOURCE_TONE[meme.source] || DEFAULT_TONE;
   const showImage = !!meme.image_url && !imgFailed;
   const matchedTrends = meme.extra?.matched_trends || [];
   const crossVerified = !!meme.extra?.cross_verified && matchedTrends.length > 0;
-
-  const timeAgo = (ts: string) => {
-    const diff = Date.now() - new Date(ts).getTime();
-    const h = Math.floor(diff / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    if (h > 24) return `${Math.floor(h / 24)}일 전`;
-    if (h > 0)  return `${h}시간 전`;
-    return `${m}분 전`;
-  };
+  const hot = velocityGrade >= 4;
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -90,91 +70,88 @@ export default function MemeCard({ meme, index, sourceLabel, velocityGrade, onCl
   return (
     <div
       onClick={onClick}
-      className="group flex flex-col bg-surface border border-border hover:border-muted rounded-xl overflow-hidden transition-all fade-up cursor-pointer"
+      className="group flex flex-col bg-surface border border-border hover:border-muted rounded-xl overflow-hidden transition-colors fade-up cursor-pointer"
       style={{ animationDelay: `${Math.min(index, 24) * 20}ms` }}
     >
-      {/* 썸네일 영역 */}
-      <div className="relative w-full aspect-[4/3] bg-bg overflow-hidden flex-shrink-0">
+      <div className="relative w-full aspect-[4/3] overflow-hidden flex-shrink-0 bg-bg">
         {showImage ? (
+          // 커뮤니티 짤은 세로로 긴 캡처가 많아 상단 기준으로 크롭 (제목·첫 컷이 위에 있음)
           <img
             src={meme.image_url!}
             alt={meme.title}
             loading="lazy"
+            decoding="async"
             onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
           />
         ) : (
+          // 썸네일 없는 글 — 빈 박스/이모지 대신 제목 자체를 커버로 쓰는 텍스트 카드
           <div
-            className="w-full h-full flex items-center justify-center"
-            style={{ background: `linear-gradient(135deg, ${placeholder.tint}26, transparent)` }}
+            className="w-full h-full flex flex-col justify-end p-3"
+            style={{ background: `linear-gradient(160deg, ${tone}33 0%, ${tone}0d 60%, transparent 100%)` }}
           >
-            <span className="text-3xl opacity-70">{placeholder.emoji}</span>
+            <span className="text-[10px] font-mono mb-1.5" style={{ color: tone }}>
+              {sourceLabel}
+            </span>
+            <p className="text-[15px] sm:text-base font-semibold text-primary leading-snug line-clamp-3 break-keep">
+              {meme.title}
+            </p>
           </div>
         )}
 
-        {/* 순번 뱃지 */}
-        <span className="absolute top-1.5 left-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-soft leading-none">
-          {index + 1}
-        </span>
-
-        {/* 흐름 뱃지 */}
-        {flow && (
-          <span
-            className="absolute top-1.5 right-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded-md border backdrop-blur-sm leading-none"
-            style={{
-              color:           flow.color,
-              borderColor:     flow.color,
-              backgroundColor: "rgba(0,0,0,0.55)",
-            }}
-            title={flow.tooltip}
-          >
-            {flow.label}
+        {showRank && (
+          <span className="absolute top-2 left-2 text-[11px] font-mono w-5 h-5 flex items-center justify-center rounded-full bg-black/70 text-primary leading-none">
+            {index + 1}
           </span>
         )}
 
-        {/* 확산 속도 — 이미지 하단 오버레이 */}
-        {velocityGrade > 0 && (
-          <span className="absolute bottom-1.5 left-1.5">
-            <VelocityBadge grade={velocityGrade} />
-          </span>
-        )}
-
-        {/* 교차 검증 뱃지 — 실시간 검색어와 동시에 포착된 경우에만 표시 */}
-        {crossVerified && (
+        {hot && (
           <span
-            className="absolute bottom-1.5 right-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded-md border backdrop-blur-sm leading-none"
-            style={{ color: "#22d3ee", borderColor: "#22d3ee", backgroundColor: "rgba(0,0,0,0.55)" }}
-            title={`실시간 검색어 "${matchedTrends.join(", ")}"와 동시 포착`}
+            className="absolute top-2 right-2 text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-black/70 text-export leading-none"
+            title={`확산 속도 ${velocityGrade}/5`}
           >
-            ✅ 검증
+            🔥 급상승
           </span>
         )}
       </div>
 
-      {/* 본문 */}
       <div className="flex flex-col flex-1 px-3 py-2.5 gap-1.5">
-        <p className="text-sm text-primary group-hover:text-white transition-colors leading-snug line-clamp-2 min-h-[2.5em]">
-          {meme.title}
-        </p>
+        {showImage && (
+          <p className="text-sm text-primary group-hover:text-white transition-colors leading-snug line-clamp-2 min-h-[2.5em] break-keep">
+            {meme.title}
+          </p>
+        )}
 
         <div className="flex items-center justify-between gap-2 mt-auto">
           <div className="flex items-center gap-1 text-[11px] font-mono text-dim min-w-0">
+            <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: tone }} />
             <span className="truncate">{sourceLabel}</span>
-            <span className="text-border flex-shrink-0">·</span>
+            <span className="text-muted flex-shrink-0">·</span>
             <span className="flex-shrink-0">{timeAgo(meme.collected_at)}</span>
+            {meme.view_count > 0 && (
+              <>
+                <span className="text-muted flex-shrink-0">·</span>
+                <span className="flex-shrink-0">{compactNumber(meme.view_count)}</span>
+              </>
+            )}
           </div>
           <button
             onClick={handleCopy}
-            className="flex-shrink-0 text-xs font-mono w-6 h-6 flex items-center justify-center rounded-md border border-border text-dim hover:text-primary hover:border-muted transition-colors"
+            className="flex-shrink-0 text-[11px] font-mono w-6 h-6 flex items-center justify-center rounded-md text-dim hover:text-primary hover:bg-border transition-colors"
             title="링크 복사"
           >
             {copied ? "✓" : "🔗"}
           </button>
         </div>
 
-        {meme.view_count > 0 && (
-          <div className="text-[11px] font-mono text-dim">
-            조회 {meme.view_count.toLocaleString()}
+        {(flow || crossVerified) && (
+          <div className="flex items-center gap-2 text-[10px] font-mono">
+            {flow && <span style={{ color: flow.color }} title={flow.tooltip}>{flow.label}</span>}
+            {crossVerified && (
+              <span className="text-cyan-400" title={`실시간 검색어 "${matchedTrends.join(", ")}"와 동시 포착`}>
+                검색어 동시 포착
+              </span>
+            )}
           </div>
         )}
       </div>
