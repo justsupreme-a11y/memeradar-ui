@@ -5,7 +5,7 @@ import { SOURCE_TONE, DEFAULT_TONE } from "@/lib/sources";
 
 // 카드 정보 위계 (2026-12 정돈):
 //  썸네일 = 이미지만, 오버레이 뱃지는 최소화 (순위·급상승만)
-//  본문   = 제목 2줄 + 메타 1줄 (출처 · 시간 · 조회)
+//  본문   = 제목 2줄 + 메타 1줄 (출처 · 시간). 조회수는 드로어에서 확인 — 좁은 카드에서 출처명이 잘리는 문제 방지
 // 흐름(유입/역수출)·교차검증은 메타 줄 텍스트로 내려 이미지 위를 깨끗하게 유지.
 const FLOW_META: Record<string, { label: string; color: string; tooltip: string }> = {
   inflow: { label: "해외 유입", color: "#3b82f6", tooltip: "해외에서 국내로 유입된 트렌드" },
@@ -33,12 +33,6 @@ type Props = {
   showRank?: boolean;
   onClick: () => void;
 };
-
-function compactNumber(n: number): string {
-  if (n >= 10000) return `${(n / 10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "")}만`;
-  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}천`;
-  return n.toLocaleString();
-}
 
 function timeAgo(ts: string) {
   const diff = Date.now() - new Date(ts).getTime();
@@ -128,12 +122,6 @@ export default function MemeCard({ meme, index, sourceLabel, velocityGrade, show
             <span className="truncate">{sourceLabel}</span>
             <span className="text-muted flex-shrink-0">·</span>
             <span className="flex-shrink-0">{timeAgo(meme.collected_at)}</span>
-            {meme.view_count > 0 && (
-              <>
-                <span className="text-muted flex-shrink-0">·</span>
-                <span className="flex-shrink-0">{compactNumber(meme.view_count)}</span>
-              </>
-            )}
           </div>
           <button
             onClick={handleCopy}
