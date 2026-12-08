@@ -87,7 +87,7 @@ export default function FashionPage() {
         </h1>
         <p className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-soft">
           국내외 패션 매거진과 패션 유튜브 채널의 최신 글·영상. 밈이 아닌 기사·영상 콘텐츠이며,
-          제목과 썸네일은 원문 링크 안내용으로만 표시됨.
+          제목과 썸네일은 원문 링크 안내용으로만 표시됨. 일본 매거진(POPEYE·BRUTUS·WWDJAPAN)은 제목·링크만 표시함.
         </p>
         <Link
           href="/fashion/weekly"

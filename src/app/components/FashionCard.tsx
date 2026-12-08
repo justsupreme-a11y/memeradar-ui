@@ -11,7 +11,7 @@ export type FashionItem = {
   image_url: string | null;
   category: string | null;
   collected_at: string;
-  extra: { channel_name?: string } | null;
+  extra: { channel_name?: string; lang?: string; magazine?: string } | null;
 };
 
 export function timeAgo(ts: string) {
@@ -26,6 +26,8 @@ export function timeAgo(ts: string) {
 export default function FashionCard({ item }: { item: FashionItem }) {
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = !!item.image_url && !imgFailed;
+  // 일본 매거진: 이미지 저장·핫링크를 하지 않으므로 매체명 타이포 카드로 대체
+  const isJa = item.extra?.lang === "ja";
 
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
@@ -39,11 +41,18 @@ export default function FashionCard({ item }: { item: FashionItem }) {
             onError={() => setImgFailed(true)}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
+        ) : isJa ? (
+          <div className="flex h-full w-full flex-col justify-between p-3">
+            <span className="text-[11px] font-semibold tracking-wide text-dim">JAPAN · 원문 링크</span>
+            <span className="font-display text-2xl font-black leading-none tracking-tight text-soft">
+              {item.extra?.magazine || fashionLabel(item)}
+            </span>
+          </div>
         ) : (
           <div className="flex h-full w-full items-end p-3 text-xs text-dim">이미지 없음</div>
         )}
       </div>
-      <h3 className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
+      <h3 lang={isJa ? "ja" : undefined} className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
         {item.title}
       </h3>
       <div className="mt-1.5 flex items-baseline justify-between gap-3 text-xs text-soft">

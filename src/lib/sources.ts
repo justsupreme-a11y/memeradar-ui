@@ -7,6 +7,10 @@ export const FASHION_LABEL: Record<string, string> = {
   cosmopolitan: "코스모폴리탄",
   vogue:        "보그 코리아",
   elle:         "엘르 코리아",
+  // 일본 매거진 (crawlers/japan_fashion.py) — RSS 제목·링크·날짜만 수집, 이미지 없음
+  popeye:       "POPEYE",
+  brutus:       "BRUTUS",
+  wwdjapan:     "WWDJAPAN",
 };
 
 export const FASHION_SOURCES = Object.keys(FASHION_LABEL);
