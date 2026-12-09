@@ -11,7 +11,7 @@ export type FashionItem = {
   image_url: string | null;
   category: string | null;
   collected_at: string;
-  extra: { channel_name?: string; lang?: string; magazine?: string } | null;
+  extra: { channel_name?: string; lang?: string; magazine?: string; title_ja?: string; title_ko?: string } | null;
 };
 
 export function timeAgo(ts: string) {
@@ -26,8 +26,10 @@ export function timeAgo(ts: string) {
 export default function FashionCard({ item }: { item: FashionItem }) {
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = !!item.image_url && !imgFailed;
-  // 일본 매거진: 이미지 저장·핫링크를 하지 않으므로 매체명 타이포 카드로 대체
+  // 일본 매거진: 원문 대표 이미지 핫링크, 로드 실패·이미지 없음은 매체명 타이포 카드로 대체
   const isJa = item.extra?.lang === "ja";
+  // 번역 전(키 없음·실패) 항목은 title이 일본어 원문
+  const translated = isJa && !!item.extra?.title_ko;
 
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
@@ -52,9 +54,12 @@ export default function FashionCard({ item }: { item: FashionItem }) {
           <div className="flex h-full w-full items-end p-3 text-xs text-dim">이미지 없음</div>
         )}
       </div>
-      <h3 lang={isJa ? "ja" : undefined} className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
+      <h3 lang={isJa && !translated ? "ja" : undefined} className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
         {item.title}
       </h3>
+      {translated && item.extra?.title_ja && (
+        <p lang="ja" className="mt-1 line-clamp-1 text-[11px] text-dim">{item.extra.title_ja}</p>
+      )}
       <div className="mt-1.5 flex items-baseline justify-between gap-3 text-xs text-soft">
         <span className="truncate">{fashionLabel(item)}</span>
         <span className="shrink-0 text-dim">{timeAgo(item.collected_at)}</span>
