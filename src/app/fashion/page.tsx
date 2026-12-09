@@ -6,6 +6,7 @@ import Wordmark from "../components/Wordmark";
 import { supabase } from "@/lib/supabase";
 import { FASHION_CHANNELS, FASHION_SOURCES, fashionKey, fashionLabel } from "@/lib/sources";
 import FashionCard, { type FashionItem } from "../components/FashionCard";
+import { enableJaTranslate, useJaStatus } from "@/lib/jaTranslate";
 
 type Period = "3d" | "7d" | "14d";
 
@@ -25,6 +26,7 @@ export default function FashionPage() {
   const [loading, setLoading] = useState(true);
   const [period, setPeriod]   = useState<Period>("7d");
   const [source, setSource]   = useState<string>("all");
+  const jaStatus = useJaStatus();
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -70,6 +72,8 @@ export default function FashionPage() {
     .sort((x, y) => y[1].n - x[1].n)
     .map(([key, v]) => ({ key, label: v.label, n: v.n }));
   const shown = source === "all" ? items : items.filter(i => fashionKey(i) === source);
+  // 크롤러 번역이 아직 안 된 일본어 제목이 있고, 브라우저 번역 모델 다운로드에 클릭이 필요한 경우만 안내
+  const hasUntranslatedJa = items.some(i => i.extra?.lang === "ja" && !i.extra?.title_ko);
 
   return (
     <div className="fashion-page min-h-screen bg-bg text-primary">
@@ -116,6 +120,15 @@ export default function FashionPage() {
             ))}
           </div>
         </div>
+
+        {hasUntranslatedJa && jaStatus === "needs-gesture" && (
+          <button
+            onClick={() => enableJaTranslate()}
+            className="mt-6 text-[13px] font-semibold text-accent underline underline-offset-4"
+          >
+            일본어 제목 한국어로 보기
+          </button>
+        )}
 
         <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
           {loading
