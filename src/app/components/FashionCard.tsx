@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fashionLabel } from "@/lib/sources";
+import { useJaTitle } from "@/lib/jaTranslate";
 
 export type FashionItem = {
   id: number;
@@ -29,7 +30,12 @@ export default function FashionCard({ item }: { item: FashionItem }) {
   // 일본 매거진: 원문 대표 이미지 핫링크, 로드 실패·이미지 없음은 매체명 타이포 카드로 대체
   const isJa = item.extra?.lang === "ja";
   // 번역 전(키 없음·실패) 항목은 title이 일본어 원문
-  const translated = isJa && !!item.extra?.title_ko;
+  const serverKo = isJa && !!item.extra?.title_ko;
+  // 크롤러 번역이 없으면 브라우저 내장 번역으로 즉시 한국어 표시(지원 브라우저 한정)
+  const browserKo = useJaTitle(item.title, isJa && !serverKo);
+  const translated = serverKo || !!browserKo;
+  const title = browserKo || item.title;
+  const original = item.extra?.title_ja || item.title;
 
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
@@ -55,10 +61,10 @@ export default function FashionCard({ item }: { item: FashionItem }) {
         )}
       </div>
       <h3 lang={isJa && !translated ? "ja" : undefined} className="mt-3 line-clamp-2 font-display text-[15px] font-bold leading-snug decoration-accent decoration-2 underline-offset-4 group-hover:underline">
-        {item.title}
+        {title}
       </h3>
-      {translated && item.extra?.title_ja && (
-        <p lang="ja" className="mt-1 line-clamp-1 text-[11px] text-dim">{item.extra.title_ja}</p>
+      {translated && (
+        <p lang="ja" className="mt-1 line-clamp-1 text-[11px] text-dim">{original}</p>
       )}
       <div className="mt-1.5 flex items-baseline justify-between gap-3 text-xs text-soft">
         <span className="truncate">{fashionLabel(item)}</span>
