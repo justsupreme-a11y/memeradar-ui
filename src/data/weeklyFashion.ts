@@ -1,7 +1,7 @@
 // 주간 패션 > 브랜드 세일 정보. 기준일 이후 변동 가능하므로 링크의 공식 안내를 우선 확인할 것.
 // 날짜는 KST 기준 YYYY-MM-DD. 상태(진행 중/예정/종료)는 페이지에서 오늘 날짜로 계산.
 
-export const SALE_AS_OF = "2026-12-07";
+export const SALE_AS_OF = "2026-12-13";
 
 export type SaleKind = "백화점" | "온라인 플랫폼" | "브랜드" | "오프라인";
 
@@ -20,6 +20,30 @@ export type Sale = {
 };
 
 export const SALES: Sale[] = [
+  {
+    id: "musinsa-yearend-26",
+    name: "무신사 2026 연말 결산 빅세일",
+    kind: "온라인 플랫폼",
+    start: "2026-12-07",
+    end: "2026-12-17",
+    discount: "소개 상품 40~70%",
+    note: "12/7 11:00~12/17 11:00. 무진장 블프 시그니처특가 앙코르 포함(나이키 외 14개 브랜드, 무진장 때와 같거나 낮은 가격).",
+    source: "무신사 매거진",
+    url: "https://www.musinsa.com/content/1577142824235332368",
+    caveat: "행사 전체 할인율은 공지에 없음",
+  },
+  {
+    id: "ssfshop-yearend-26",
+    name: "SSF SHOP 연말결산",
+    kind: "온라인 플랫폼",
+    start: "2026-12-11",
+    end: "2026-12-21",
+    discount: "15% 무제한 쿠폰팩, 최대 90% 결산 특가",
+    note: "같은 기간 토스페이(최대 6천원)·카카오페이(15만원 이상 5천원) 즉시 할인.",
+    source: "SSF SHOP 이벤트 목록",
+    url: "https://www.ssfshop.com/event/list",
+    caveat: "참여 브랜드·상품은 이벤트 페이지 확인 필요",
+  },
   {
     id: "uniqlo-kanshasai-26",
     name: "유니클로 감사제 (2탄)",
@@ -133,39 +157,6 @@ export const SALES: Sale[] = [
     source: "29CM 기획전 페이지",
     url: "https://www.29cm.co.kr/content/category-collection/2026/12/footwear-club",
     caveat: "기간은 쿠폰 사용 기간(12/3 10:00~12/10 09:59) 기준. 행사 전체 기간은 확인 필요",
-  },
-  {
-    id: "ably-ebf-26",
-    name: "에이블리 에블프",
-    kind: "온라인 플랫폼",
-    start: "2026-11-17",
-    end: "2026-12-03",
-    discount: "최대 93%",
-    note: "2,000여 입점사 참여.",
-    source: "연합뉴스·PPSS",
-    url: "https://www.ppss.kr/news/articleView.html?idxno=321178",
-  },
-  {
-    id: "zigzag-ebf-26",
-    name: "지그재그 겨울 직잭팟",
-    kind: "온라인 플랫폼",
-    start: "2026-11-16",
-    end: "2026-12-02",
-    discount: "최대 99%",
-    note: "가을·겨울 신상품과 인기 상품 대상.",
-    source: "연합뉴스·PPSS",
-    url: "https://www.ppss.kr/news/articleView.html?idxno=321178",
-  },
-  {
-    id: "musinsa-mujinjang-26",
-    name: "무신사 무진장 26 겨울 블랙프라이데이",
-    kind: "온라인 플랫폼",
-    start: "2026-11-22",
-    end: "2026-12-02",
-    discount: "최대 80%",
-    note: "약 4,800개 브랜드 참여.",
-    source: "무신사 매거진",
-    url: "https://www.musinsa.com/content/1569521073297955688",
   },
 ];
 
