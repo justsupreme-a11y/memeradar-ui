@@ -14,7 +14,30 @@ const goguma = {
   url: "https://gogumafarm.kr/%EC%9C%A0%ED%96%89-%EB%B0%88-%EC%86%8C%EA%B0%9C-%E2%86%90-%EC%9D%B4-%EB%B6%80%EB%B6%84-%EC%A7%84%EC%A7%9C-%EA%B0%90%EB%8F%99-2026%EB%85%84-11%EC%9B%94-%EC%B5%9C%EC%8B%A0-%EB%B0%88-%EB%AA%A8%EC%9D%8C/",
 };
 
+const hsad = {
+  label: "HSAD 월간 밈 12월 편",
+  url: "https://blog.hsad.co.kr/3807",
+};
+
+const careet = {
+  label: "캐릿 플랫폼별 급상승 밈",
+  url: "https://www.careet.net/2057",
+};
+
 export const WEEKS: { title: string; range: string; asOf: string; memes: WeeklyMeme[] }[] = [
+  {
+    title: "12월 2주",
+    range: "12.7 ~ 12.13",
+    asOf: "2026.12.13",
+    memes: [
+      { name: "라우럴", status: "정점", meaning: "“Louder(더 크게)”가 “라우럴”로 들린 말. 더 크게 호응해 달라는 장난스러운 외침", example: "연말 세일 시작합니다. 라우럴.", origin: "블랙핑크 지수, 11/8 SBS 인기가요 무대 전 팬 호응 유도 멘트", brand: "가능. 넷플릭스·왓챠 등 이미 사용. 무대 영상·사진은 사용 금지",
+        links: [hsad, { label: "트렌드어워드 해설", url: "https://maily.so/trendaword/posts/wdr98q59olx" }] },
+      { name: "난 여기서 이런 선택을 해버려", status: "뜨는 중", meaning: "별것 아닌 선택을 대단한 결단처럼 뜸 들여 말하기", example: "점심 메뉴? 난 여기서… 이런 선택을 해버려. 국밥.", origin: "웹예능 ‘예능의 기원’ 2화 (11/18 업로드)", brand: "가능. 신메뉴·추천템 소개에 적합. 원본 장면·자막 캡처는 지양", links: [careet] },
+      { name: "맘마먹음이", status: "뜨는 중", meaning: "갓 태어난 아기 동물. 요즘은 좋아하는 사람의 어린 시절 사진에도 씀", example: "우리 집 고양이 맘마먹음이 시절", origin: "2024년 X 유저의 그림과 트윗, 최근 재확산", brand: "가능. 반려동물·회고 콘텐츠에 적합. 원작 그림 사용 금지", links: [hsad] },
+      { name: "라면말먹", status: "뜨는 중", meaning: "라면을 국물 없이 넓은 접시에 펼쳐 말려 먹는 방식. “○○ 우유말먹”으로 변형", example: "이번 주말은 라면말먹 도전", origin: "개그맨 유영우의 “라면은 말려 먹는 거다” 발언, 최근 재화제", brand: "가능. 식품·F&B 레시피 콘텐츠. 드라이기 사용 등 안전 문제 있는 연출은 제외", links: [hsad] },
+      { name: "POV: 빌런인데 ~일 때", status: "뜨는 중", meaning: "자신을 빌런으로 설정해 등장한 뒤 이미지가 무너지는 반전 숏폼", example: "POV: 빌런인데 월요일 아침일 때", origin: "숏폼 포맷 (최초 게시물 미확인)", brand: "가능. 사내·브랜드 캐릭터 숏폼에 적합. 특정 국가·억양 희화화는 금지", links: [hsad] },
+    ],
+  },
   {
     title: "12월 1주",
     range: "11.30 ~ 12.6",
