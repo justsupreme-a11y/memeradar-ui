@@ -1,7 +1,7 @@
 // 주간 패션 > 브랜드 세일 정보. 기준일 이후 변동 가능하므로 링크의 공식 안내를 우선 확인할 것.
 // 날짜는 KST 기준 YYYY-MM-DD. 상태(진행 중/예정/종료)는 페이지에서 오늘 날짜로 계산.
 
-export const SALE_AS_OF = "2026-12-13";
+export const SALE_AS_OF = "2026-12-14";
 
 export type SaleKind = "백화점" | "온라인 플랫폼" | "브랜드" | "오프라인";
 
@@ -90,39 +90,6 @@ export const SALES: Sale[] = [
     source: "29CM",
     url: "https://www.29cm.co.kr/content/category-collection/2026/11/pre-holiday",
     caveat: "혜택 상세는 확인하지 못함",
-  },
-  {
-    id: "shinsegae-eos-26",
-    name: "신세계백화점 엔드 오브 시즌",
-    kind: "백화점",
-    start: "2026-12-12",
-    end: "2026-12-29",
-    discount: "최대 50%",
-    note: "남녀 패션·스포츠·아동·잡화·리빙 370여 개 브랜드. 앱에서 제휴카드로 행사 패션 브랜드 당일 30만원 이상 결제 시 1.5만원 쿠폰.",
-    source: "ZDNet Korea",
-    url: "https://zdnet.co.kr/view/?no=20261110090057",
-  },
-  {
-    id: "lotte-winter-26",
-    name: "롯데백화점 2026 겨울 정기 세일",
-    kind: "백화점",
-    start: "2026-12-13",
-    end: "2026-12-29",
-    discount: "최대 50%",
-    note: "패션·아웃도어·키즈 등 400여 개 브랜드. 올해 마지막 정기 세일.",
-    source: "연합뉴스 (위키트리 재인용)",
-    url: "https://www.wikitree.co.kr/articles/1173596",
-  },
-  {
-    id: "hyundai-the-sale-26",
-    name: "현대백화점 더 세일",
-    kind: "백화점",
-    start: "2026-12-13",
-    end: "2026-12-29",
-    discount: "최대 60%",
-    note: "패션·리빙·스포츠 200여 개 브랜드의 FW 시즌 상품. 패딩·코트 등 아우터 물량을 전년보다 최대 20% 이상 확대.",
-    source: "이투데이",
-    url: "https://www.etoday.co.kr/news/view/2645977",
   },
   {
     id: "wconcept-kids-26",
