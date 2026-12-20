@@ -26,6 +26,19 @@ const careet = {
 
 export const WEEKS: { title: string; range: string; asOf: string; memes: WeeklyMeme[] }[] = [
   {
+    title: "12월 3주",
+    range: "12.14 ~ 12.20",
+    asOf: "2026.12.20",
+    memes: [
+      { name: "딥웹갈비", status: "정점", meaning: "울산 갈빗집 67세 사장님이 직접 찍은 B급 홍보 릴스. 과한 밝기·노이즈 탓에 공포영화 같다며 붙은 별명(다크웹갈비)", example: "광고는 모르겠고 딥웹갈비 감성으로 갑니다", origin: "인스타그램 홍보 릴스(밝기 과다 영상 344만 회). 의자 비보잉 영상은 12/19 기준 1,110만 회", brand: "주의. 실제 가게·인물 영상 무단 사용 금지. 투박한 셀프 홍보 톤만 참고",
+        links: [{ label: "트렌드어워드 #677", url: "https://maily.so/trendaword/posts/x1zg6qk5rqg" }, { label: "뉴스1 비보잉 1100만뷰", url: "https://www.news1.kr/society/general-society/6392292" }] },
+      { name: "산타 ❌ 사탄 ✅", status: "뜨는 중", meaning: "기대한 것과 정반대가 왔을 때 쓰는 연말 반전 댓글", example: "크리스마스 선물 기다렸는데 산타 ❌ 사탄 ✅ (야근)", origin: "유튜버 이라경의 눈길 'Last Christmas' 쇼츠가 해외 SNS에서 재주목, 댓글 “SANTA ❌ SATAN ✅”", brand: "주의. 연말 반전 카피로만 활용. 실존 유튜버 얼굴·목소리 사용 금지",
+        links: [{ label: "트렌드어워드 #678", url: "https://maily.so/trendaword/posts/xyowyp12z28" }] },
+      { name: "이 마을에서는 ○○이 이장님임", status: "뜨는 중", meaning: "빈칸의 대상을 마을 이장님으로 선언하는 설정 숏폼. 반려동물·캐릭터·기업 등 무엇이든 넣음", example: "이 마을에서는 우리 집 고양이가 이장님임", origin: "해외 틱톡 @larpniverse의 'In this town' 썰 영상 번역. 허경환 버전 X 200만 회", brand: "가능. 브랜드 캐릭터·마스코트 세계관 소개에 적합. 연예인 이름 무단 사용은 지양",
+        links: [{ label: "트렌드어워드 #679", url: "https://maily.so/trendaword/posts/8do7pmldogq" }] },
+    ],
+  },
+  {
     title: "12월 2주",
     range: "12.7 ~ 12.13",
     asOf: "2026.12.13",
