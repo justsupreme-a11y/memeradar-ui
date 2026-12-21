@@ -1,7 +1,7 @@
 // 주간 패션 > 브랜드 세일 정보. 기준일 이후 변동 가능하므로 링크의 공식 안내를 우선 확인할 것.
 // 날짜는 KST 기준 YYYY-MM-DD. 상태(진행 중/예정/종료)는 페이지에서 오늘 날짜로 계산.
 
-export const SALE_AS_OF = "2026-12-14";
+export const SALE_AS_OF = "2026-12-21";
 
 export type SaleKind = "백화점" | "온라인 플랫폼" | "브랜드" | "오프라인";
 
@@ -20,6 +20,18 @@ export type Sale = {
 };
 
 export const SALES: Sale[] = [
+  {
+    id: "ssgmall-yearend-26",
+    name: "신세계몰 굿바이 2026, 헬로 신세계",
+    kind: "온라인 플랫폼",
+    start: "2026-12-21",
+    end: "2026-12-27",
+    discount: "최대 75%",
+    note: "K2·아이더 겨울 아우터 최대 75%, 방한화(어그·크록스·베어파우) 최대 55%, 보브 겨울 의류 최대 50%. 막스마라·파라점퍼스 등 프리미엄 아우터 포함. 1만원 이상 7%(백화점몰 8%) 무제한 쿠폰.",
+    source: "뉴스핌",
+    url: "https://www.newspim.com/news/view/20261221000076",
+    caveat: "행사카드 청구할인 세부 조건은 확인 필요",
+  },
   {
     id: "musinsa-yearend-26",
     name: "무신사 2026 연말 결산 빅세일",
