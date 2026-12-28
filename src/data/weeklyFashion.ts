@@ -1,7 +1,7 @@
 // 주간 패션 > 브랜드 세일 정보. 기준일 이후 변동 가능하므로 링크의 공식 안내를 우선 확인할 것.
 // 날짜는 KST 기준 YYYY-MM-DD. 상태(진행 중/예정/종료)는 페이지에서 오늘 날짜로 계산.
 
-export const SALE_AS_OF = "2026-12-14";
+export const SALE_AS_OF = "2026-12-28";
 
 export type SaleKind = "백화점" | "온라인 플랫폼" | "브랜드" | "오프라인";
 
@@ -20,6 +20,42 @@ export type Sale = {
 };
 
 export const SALES: Sale[] = [
+  {
+    id: "musinsa-offline-seasonoff-26",
+    name: "무신사 오프라인 26 겨울 시즌오프",
+    kind: "오프라인",
+    start: "2026-12-24",
+    end: "2027-01-10",
+    discount: "균일가 존 최대 75%",
+    note: "무신사 오프라인 스토어 대상. 등급별 8~14% 장바구니 쿠폰(10만원 이상, 최대 3만원), 10만원 이상 상품 1만원 쿠폰(1차 12/24~1/1, 2차 1/2~1/10). 아카이브 세일 12/18~1/14 별도 진행(일부 매장 최대 75%).",
+    source: "무신사 매거진",
+    url: "https://www.musinsa.com/content/1580032490973868997",
+    caveat: "매장·브랜드별 할인율은 링크에서 확인 필요",
+  },
+  {
+    id: "hyundai-overseas-fw-off-26",
+    name: "현대백화점 해외패션 F/W 시즌오프",
+    kind: "백화점",
+    start: "2026-12-24",
+    end: "2027-01-17",
+    discount: "10~50%",
+    note: "해외패션 50여 개 브랜드 F/W 상품. 토템·아워레가시 12/24, 피어오브갓·르메르·꼼데가르송·이세이미야키·아미 1/2부터. 압구정본점 등 전국 점포.",
+    source: "아시아경제·세계일보",
+    url: "https://www.segye.com/newsView/20261224512236",
+    caveat: "종료일은 '1월 중순'으로만 공지됨. H.Point 적립 종료일(1/17) 기준 표기, 브랜드별 종료일 확인 필요",
+  },
+  {
+    id: "ssgmall-yearend-26",
+    name: "신세계몰 굿바이 2026, 헬로 신세계",
+    kind: "온라인 플랫폼",
+    start: "2026-12-21",
+    end: "2026-12-27",
+    discount: "최대 75%",
+    note: "K2·아이더 겨울 아우터 최대 75%, 방한화(어그·크록스·베어파우) 최대 55%, 보브 겨울 의류 최대 50%. 막스마라·파라점퍼스 등 프리미엄 아우터 포함. 1만원 이상 7%(백화점몰 8%) 무제한 쿠폰.",
+    source: "뉴스핌",
+    url: "https://www.newspim.com/news/view/20261221000076",
+    caveat: "행사카드 청구할인 세부 조건은 확인 필요",
+  },
   {
     id: "musinsa-yearend-26",
     name: "무신사 2026 연말 결산 빅세일",
@@ -43,29 +79,6 @@ export const SALES: Sale[] = [
     source: "SSF SHOP 이벤트 목록",
     url: "https://www.ssfshop.com/event/list",
     caveat: "참여 브랜드·상품은 이벤트 페이지 확인 필요",
-  },
-  {
-    id: "uniqlo-kanshasai-26",
-    name: "유니클로 감사제 (2탄)",
-    kind: "브랜드",
-    start: "2026-11-27",
-    end: "2026-12-10",
-    discount: "겨울 인기 상품 특별가",
-    note: "1탄 11/27~12/3, 2탄 12/4~12/10. 히트텍·퍼프테크·후리스·캐시미어 등. 10만원 이상 구매 시 사은품(선착순).",
-    source: "유니클로 공식 보도자료",
-    url: "https://www.uniqlo.com/kr/corp/pressrelease/2026/11/_uniqlo_kanshasai_26FW.html",
-    caveat: "2탄 품목은 일부만 사전 공개됨. 상세 품목·가격은 공식 페이지 확인 필요",
-  },
-  {
-    id: "abcmart-black-26",
-    name: "ABC마트 블랙ABC데이",
-    kind: "브랜드",
-    start: "2026-11-13",
-    end: "2026-12-10",
-    discount: "최대 70%",
-    note: "나이키·아디다스·뉴발란스·푸마·반스 등 150여 개 브랜드 신발·의류. 전국 매장과 아트닷컴 동시 진행.",
-    source: "연합뉴스",
-    url: "https://www.newstong.co.kr/view3.aspx?seq=14813258",
   },
   {
     id: "musinsa-archive-26",
@@ -92,17 +105,6 @@ export const SALES: Sale[] = [
     caveat: "혜택 상세는 확인하지 못함",
   },
   {
-    id: "wconcept-kids-26",
-    name: "W컨셉 키즈 원더랜드",
-    kind: "온라인 플랫폼",
-    start: "2026-12-02",
-    end: "2026-12-10",
-    discount: "최대 70%",
-    note: "300여 개 키즈 브랜드의 겨울 패션·토이·유아용품. 성인 패션 행사가 아님.",
-    source: "뉴스핌",
-    url: "https://www.newspim.com/news/view/20261202000037",
-  },
-  {
     id: "ably-holiday-26",
     name: "에이블리 홀리데이",
     kind: "온라인 플랫폼",
@@ -112,18 +114,6 @@ export const SALES: Sale[] = [
     note: "3,800여 마켓 참여. 홀리데이 쿠폰팩(전 상품 최대 13%, 뷰티·라이프 10%), 인기 패션 상품 최대 20% 쿠폰, 3일 단위 '연말룩 타임 특가' 3회.",
     source: "핀포인트뉴스",
     url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511540",
-  },
-  {
-    id: "29cm-footwear-club-2612",
-    name: "29CM 풋웨어클럽",
-    kind: "온라인 플랫폼",
-    start: "2026-12-03",
-    end: "2026-12-10",
-    discount: "최대 60%",
-    note: "스니커즈·로퍼·부츠 등 슈즈 기획전. 14% 상품 쿠폰(최대 1.7만원), 15만원 이상 2.5만원 장바구니 쿠폰. 쿠폰은 참여 상품만 적용.",
-    source: "29CM 기획전 페이지",
-    url: "https://www.29cm.co.kr/content/category-collection/2026/12/footwear-club",
-    caveat: "기간은 쿠폰 사용 기간(12/3 10:00~12/10 09:59) 기준. 행사 전체 기간은 확인 필요",
   },
 ];
 
