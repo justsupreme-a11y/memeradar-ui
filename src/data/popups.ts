@@ -20,7 +20,6 @@ export type Popup = {
 export const POPUPS: Popup[] = [
   { id: "calvinklein-seongsu", name: "캘빈클라인 성수 스토어", categories: ["패션"], start: "2026-05-20", end: "2026-12-31", address: "서울 성동구 성수이로 67" },
   { id: "ugg", name: "UGG 팝업", categories: ["패션"], start: "2026-11-05", end: "2026-12-30", address: "서울 성동구 연무장7길 16" },
-  { id: "lmr-plyong", name: "LMR X 플뇽이 팝업 @ 서울숲", categories: ["패션"], start: "2026-11-17", end: "2026-12-13", address: "서울 성동구 서울숲4길 16-30" },
   { id: "moodinside", name: "무드인사이드 팝업", categories: ["패션"], start: "2026-11-18", end: "2026-12-27", address: "서울 성동구 아차산로 116" },
   { id: "rivernews", name: "리버뉴스 팝업", categories: ["패션"], start: "2026-12-01", end: "2026-12-28", address: "서울 성동구 연무장길 37-21" },
   { id: "ongredients-flagship", name: "온그리디언츠 플래그십 스토어", categories: ["뷰티"], start: "2026-06-05", end: "2027-05-31", address: "서울 성동구 연무장17길 2" },
